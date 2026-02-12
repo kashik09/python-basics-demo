@@ -90,23 +90,21 @@ def fetch_country_info(country_name):
         return None
 
 
-def fetch_random_activity():
-    """Fetch a random activity suggestion from Bored API."""
-    url = "https://www.boredapi.com/api/activity"
+def fetch_random_quote():
+    """Fetch a random inspirational quote from ZenQuotes API."""
+    url = "https://zenquotes.io/api/random"
 
     try:
         response = requests.get(url, timeout=10)
         response.raise_for_status()
 
-        data = response.json()
+        data = response.json()[0]
         return {
-            "activity": data.get("activity"),
-            "type": data.get("type"),
-            "participants": data.get("participants"),
-            "price": "Free" if data.get("price", 0) == 0 else f"${data.get('price'):.2f}",
+            "quote": data.get("q"),
+            "author": data.get("a"),
         }
     except requests.exceptions.RequestException as e:
-        print(f"Error fetching activity: {e}")
+        print(f"Error fetching quote: {e}")
         return None
 
 
@@ -141,9 +139,9 @@ if __name__ == "__main__":
     country = fetch_country_info("kenya")
     print_dict("Country: Kenya", country)
 
-    # Example 4: Random Activity
-    activity = fetch_random_activity()
-    print_dict("Bored? Try This Activity", activity)
+    # Example 4: Random Quote
+    quote = fetch_random_quote()
+    print_dict("Inspirational Quote", quote)
 
     print("\n" + "=" * 50)
     print("API Demo Complete!")
