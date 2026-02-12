@@ -2,7 +2,7 @@
 // Click buttons to test if everything works
 
 import { useState } from 'react';
-import Button from './common/Button';
+import Button from '../common/Button';
 
 function TestRunner() {
   const [results, setResults] = useState([]);
@@ -180,22 +180,22 @@ function TestRunner() {
             </strong>
           </div>
 
-          {/* Individual results */}
-          {results.map((result, index) => (
-            <div
-              key={index}
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                padding: '12px',
-                marginBottom: '8px',
-                background: result.passed ? '#f0fdf4' : '#fef2f2',
-                borderRadius: '8px',
-                border: `1px solid ${result.passed ? '#bbf7d0' : '#fecaca'}`
-              }}
-            >
-              <div>
+          {/* Individual results - 2x4 grid */}
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: '12px'
+          }}>
+            {results.map((result, index) => (
+              <div
+                key={index}
+                style={{
+                  padding: '12px',
+                  background: result.passed ? '#f0fdf4' : '#fef2f2',
+                  borderRadius: '8px',
+                  border: `1px solid ${result.passed ? '#bbf7d0' : '#fecaca'}`
+                }}
+              >
                 <strong style={{ color: result.passed ? '#166534' : '#991b1b' }}>
                   {result.passed ? '✓' : '✗'} {result.name}
                 </strong>
@@ -207,8 +207,8 @@ function TestRunner() {
                   {result.message}
                 </p>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       )}
     </div>

@@ -2,8 +2,8 @@
 // Demonstrates how Python creates visualizations
 
 import { useState } from 'react';
-import Button from './common/Button';
-import ErrorMessage from './common/ErrorMessage';
+import Button from '../common/Button';
+import ErrorMessage from '../common/ErrorMessage';
 
 function ChartViewer() {
   // State variables

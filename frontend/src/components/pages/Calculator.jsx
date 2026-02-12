@@ -4,10 +4,10 @@
 import { useState } from 'react';
 
 // Import smaller components
-import MathForm from './calculator/MathForm';
-import ResultsDisplay from './calculator/ResultsDisplay';
-import Button from './common/Button';
-import ErrorMessage from './common/ErrorMessage';
+import MathForm from '../calculator/MathForm';
+import ResultsDisplay from '../calculator/ResultsDisplay';
+import Button from '../common/Button';
+import ErrorMessage from '../common/ErrorMessage';
 
 function Calculator() {
   // ===== STATE VARIABLES =====
@@ -166,7 +166,14 @@ function Calculator() {
             type="checkbox"
             id="advanced"
             checked={showAdvanced}
-            onChange={(e) => setShowAdvanced(e.target.checked)}
+            onChange={(e) => {
+              setShowAdvanced(e.target.checked);
+              // Auto-calculate if we already have results and checking the box
+              if (e.target.checked && results) {
+                // Small delay to let state update first
+                setTimeout(() => handleCalculate(), 50);
+              }
+            }}
           />
           <label htmlFor="advanced">Include advanced operations</label>
         </div>
@@ -209,7 +216,7 @@ function Calculator() {
       <div className="card">
         <h2>Compare Numbers</h2>
         <p style={{ color: '#64748b', marginBottom: '12px' }}>
-          Compares Number A and Number B from above
+          Comparing: <strong>A = {numberA}</strong> and <strong>B = {numberB}</strong>
         </p>
         <Button onClick={handleCompare} disabled={loadingCompare}>
           {loadingCompare ? 'Comparing...' : 'Compare A and B'}

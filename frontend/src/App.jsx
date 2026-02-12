@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import Calculator from './components/Calculator';
-import ApiExplorer from './components/ApiExplorer';
-import ChartViewer from './components/ChartViewer';
-import TestRunner from './components/TestRunner';
+import Calculator from './components/pages/Calculator';
+import ApiExplorer from './components/pages/ApiExplorer';
+import ChartViewer from './components/pages/ChartViewer';
+import TestRunner from './components/pages/TestRunner';
 
 const TASKS = {
   calculator: {

@@ -4,10 +4,10 @@
 import { useState } from 'react';
 
 // Import the smaller card components
-import JokeCard from './api/JokeCard';
-import GithubCard from './api/GithubCard';
-import CountryCard from './api/CountryCard';
-import QuoteCard from './api/QuoteCard';
+import JokeCard from '../api/JokeCard';
+import GithubCard from '../api/GithubCard';
+import CountryCard from '../api/CountryCard';
+import QuoteCard from '../api/QuoteCard';
 
 function ApiExplorer() {
   // Which tab is currently active
