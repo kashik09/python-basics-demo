@@ -26,8 +26,10 @@ function Calculator() {
   // Results from the API
   const [results, setResults] = useState(null);
 
-  // Loading and error states
-  const [loading, setLoading] = useState(false);
+  // Loading states (separate for each button)
+  const [loadingCalc, setLoadingCalc] = useState(false);
+  const [loadingAvg, setLoadingAvg] = useState(false);
+  const [loadingCompare, setLoadingCompare] = useState(false);
   const [error, setError] = useState(null);
 
   // Average calculator state
@@ -43,7 +45,7 @@ function Calculator() {
 
   // Calculate math operations
   async function handleCalculate() {
-    setLoading(true);
+    setLoadingCalc(true);
     setError(null);
 
     try {
@@ -70,12 +72,12 @@ function Calculator() {
       setError('Could not connect to server');
     }
 
-    setLoading(false);
+    setLoadingCalc(false);
   }
 
   // Calculate average
   async function handleAverage() {
-    setLoading(true);
+    setLoadingAvg(true);
     setError(null);
 
     try {
@@ -99,12 +101,12 @@ function Calculator() {
       setError('Could not connect to server');
     }
 
-    setLoading(false);
+    setLoadingAvg(false);
   }
 
   // Compare two numbers
   async function handleCompare() {
-    setLoading(true);
+    setLoadingCompare(true);
     setError(null);
 
     try {
@@ -128,7 +130,7 @@ function Calculator() {
       setError('Could not connect to server');
     }
 
-    setLoading(false);
+    setLoadingCompare(false);
   }
 
 
@@ -170,8 +172,8 @@ function Calculator() {
         </div>
 
         {/* Calculate button */}
-        <Button onClick={handleCalculate} disabled={loading}>
-          {loading ? 'Calculating...' : 'Calculate'}
+        <Button onClick={handleCalculate} disabled={loadingCalc}>
+          {loadingCalc ? 'Calculating...' : 'Calculate'}
         </Button>
 
         {/* Show error if any */}
@@ -193,8 +195,8 @@ function Calculator() {
             placeholder="10, 20, 30, 40, 50"
           />
         </div>
-        <Button onClick={handleAverage} disabled={loading}>
-          Calculate Average
+        <Button onClick={handleAverage} disabled={loadingAvg}>
+          {loadingAvg ? 'Calculating...' : 'Calculate Average'}
         </Button>
         {average !== null && (
           <div className="results">
@@ -209,8 +211,8 @@ function Calculator() {
         <p style={{ color: '#64748b', marginBottom: '12px' }}>
           Compares Number A and Number B from above
         </p>
-        <Button onClick={handleCompare} disabled={loading}>
-          Compare A and B
+        <Button onClick={handleCompare} disabled={loadingCompare}>
+          {loadingCompare ? 'Comparing...' : 'Compare A and B'}
         </Button>
         {compareResult && (
           <div className="results">
