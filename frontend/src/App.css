@@ -398,3 +398,197 @@ footer {
   color: #94a3b8;
   font-size: 0.875rem;
 }
+
+/* ========================================
+   RESPONSIVE DESIGN - Tablet & Phone
+   ======================================== */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .app {
+    padding: 16px 12px;
+  }
+
+  header {
+    padding: 24px 0;
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+  }
+
+  header p {
+    font-size: 0.875rem;
+  }
+
+  /* Nav buttons stack better */
+  .nav {
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .nav button {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Cards get less padding */
+  .card {
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  .card h2 {
+    font-size: 1.125rem;
+  }
+
+  /* Results grid wraps on tablet */
+  .result-grid {
+    gap: 8px;
+  }
+
+  .result-grid .result-item {
+    min-width: 70px;
+  }
+
+  .result-item {
+    padding: 12px;
+  }
+
+  .result-item .value {
+    font-size: 1.25rem;
+  }
+
+  /* Test results: 2 columns still works */
+  .test-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Tabs scroll horizontally if needed */
+  .tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .tabs button {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+}
+
+/* Phone (480px and below) */
+@media (max-width: 480px) {
+  .app {
+    padding: 12px 8px;
+  }
+
+  header {
+    padding: 16px 0;
+    margin-bottom: 12px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  header p {
+    font-size: 0.8rem;
+  }
+
+  /* Nav becomes vertical on phone */
+  .nav {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav button {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.875rem;
+  }
+
+  /* Cards even smaller padding */
+  .card {
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  .card h2 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+  }
+
+  /* Form row stacks on phone */
+  .form-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-row .form-group {
+    min-width: 100%;
+  }
+
+  /* Results wrap to 2 columns */
+  .result-grid {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .result-grid .result-item {
+    flex: 1 1 calc(50% - 8px);
+    min-width: calc(50% - 8px);
+  }
+
+  .result-item {
+    padding: 10px;
+  }
+
+  .result-item .label {
+    font-size: 0.65rem;
+  }
+
+  .result-item .value {
+    font-size: 1rem;
+  }
+
+  /* Tabs full width buttons */
+  .tabs {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tabs button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Data rows stack */
+  .data-row {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 0;
+  }
+
+  .data-row .value {
+    font-weight: 600;
+  }
+
+  /* Concept tags smaller */
+  .concept-tag {
+    padding: 3px 8px;
+    font-size: 0.65rem;
+  }
+
+  /* Quote smaller */
+  .quote {
+    font-size: 1rem;
+  }
+
+  /* Buttons full width on phone */
+  .btn-primary {
+    width: 100%;
+  }
+}
