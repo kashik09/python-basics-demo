@@ -190,9 +190,14 @@ button {
 }
 
 .result-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
+}
+
+.result-grid .result-item {
+  flex: 1;
+  min-width: 80px;
 }
 
 .result-item {
