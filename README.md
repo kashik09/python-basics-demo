@@ -4,10 +4,22 @@ This project demonstrates core Python concepts through practical examples.
 
 ## Setup
 
+Modern Linux distros require virtual environments (PEP 668):
+
 ```bash
 cd ~/moringa/module4/python/python-tasks
+
+# Create virtual environment (one time)
+python3 -m venv venv
+
+# Activate it (every new terminal session)
+source venv/bin/activate
+
+# Install dependencies
 pip install -r requirements.txt
 ```
+
+To deactivate when done: `deactivate`
 
 ## Task 1: Functions
 
