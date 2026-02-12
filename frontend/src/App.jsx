@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Calculator from './components/Calculator';
 import ApiExplorer from './components/ApiExplorer';
 import ChartViewer from './components/ChartViewer';
+import TestRunner from './components/TestRunner';
 
 const TASKS = {
   calculator: {
@@ -18,6 +19,11 @@ const TASKS = {
     title: 'Task 3: Data Visualization (matplotlib)',
     description: 'Use matplotlib to create charts and graphs from data, demonstrating how external libraries extend Python\'s capabilities.',
     concepts: ['matplotlib.pyplot', 'bar charts', 'data visualization', 'figure/axes', 'savefig()']
+  },
+  tests: {
+    title: 'Test Runner',
+    description: 'Run automated tests to check if all the Python backend functions are working correctly.',
+    concepts: ['testing', 'assertions', 'API testing', 'validation']
   }
 };
 
@@ -51,12 +57,18 @@ function App() {
         >
           Task 3: Charts
         </button>
+        <button
+          className={activeTab === 'tests' ? 'active' : ''}
+          onClick={() => setActiveTab('tests')}
+        >
+          Run Tests
+        </button>
       </nav>
 
       {/* Task Description Card */}
       <div className="card task-info">
         <h2>{currentTask.title}</h2>
-        <p style={{ color: '#aaa', marginBottom: '15px', lineHeight: '1.6' }}>
+        <p style={{ color: '#64748b', marginBottom: '15px', lineHeight: '1.6' }}>
           {currentTask.description}
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -69,8 +81,9 @@ function App() {
       {activeTab === 'calculator' && <Calculator />}
       {activeTab === 'api' && <ApiExplorer />}
       {activeTab === 'charts' && <ChartViewer />}
+      {activeTab === 'tests' && <TestRunner />}
 
-      <footer style={{ textAlign: 'center', padding: '30px', color: '#666', marginTop: '30px' }}>
+      <footer style={{ textAlign: 'center', padding: '30px', color: '#94a3b8', marginTop: '30px' }}>
         <p>Built with Python (FastAPI) + React (Vite)</p>
       </footer>
     </div>
