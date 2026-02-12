@@ -2,22 +2,27 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  font-family: 'Ubuntu', sans-serif;
 }
 
 body {
-  font-family: 'Ubuntu', ui-sans-serif, system-ui, sans-serif;
+  font-family: 'Ubuntu', sans-serif;
   background-color: #f8fafc;
   min-height: 100vh;
   color: #1e293b;
 }
 
 code {
-  font-family: 'Ubuntu Mono', ui-monospace, monospace;
+  font-family: 'Ubuntu Mono', monospace;
   background: #f1f5f9;
   padding: 2px 6px;
   border-radius: 4px;
   color: #059669;
   font-size: 0.875rem;
+}
+
+input, select, button, textarea {
+  font-family: 'Ubuntu', sans-serif;
 }
 
 .app {
