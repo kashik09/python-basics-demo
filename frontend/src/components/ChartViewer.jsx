@@ -1,91 +1,104 @@
+// ChartViewer.jsx - Shows charts from matplotlib
+// Demonstrates how Python creates visualizations
+
 import { useState } from 'react';
-import { getGithubStarsChart, getPopulationChart } from '../api';
+import Button from './common/Button';
+import ErrorMessage from './common/ErrorMessage';
 
 function ChartViewer() {
+  // State variables
+  const [username, setUsername] = useState('python');
+  const [chartImage, setChartImage] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [chartImage, setChartImage] = useState(null);
-  const [chartType, setChartType] = useState(null);
-  const [username, setUsername] = useState('python');
 
-  const fetchGithubChart = async () => {
+  // Fetch GitHub stars chart
+  async function getGithubChart() {
     setLoading(true);
     setError(null);
-    setChartType('github');
-    try {
-      const result = await getGithubStarsChart(username);
-      setChartImage(result.image);
-    } catch (err) {
-      setError(err.message);
-      setChartImage(null);
-    }
-    setLoading(false);
-  };
+    setChartImage(null);
 
-  const fetchPopulationChart = async () => {
+    try {
+      const response = await fetch(`http://localhost:8000/api/chart/github-stars/${username}`);
+      const data = await response.json();
+
+      if (response.ok) {
+        setChartImage(data.image);
+      } else {
+        setError('Could not create chart');
+      }
+    } catch (err) {
+      setError('Could not connect to server');
+    }
+
+    setLoading(false);
+  }
+
+  // Fetch population chart
+  async function getPopulationChart() {
     setLoading(true);
     setError(null);
-    setChartType('population');
+    setChartImage(null);
+
     try {
-      const result = await getPopulationChart();
-      setChartImage(result.image);
+      const response = await fetch('http://localhost:8000/api/chart/population');
+      const data = await response.json();
+
+      if (response.ok) {
+        setChartImage(data.image);
+      } else {
+        setError('Could not create chart');
+      }
     } catch (err) {
-      setError(err.message);
-      setChartImage(null);
+      setError('Could not connect to server');
     }
+
     setLoading(false);
-  };
+  }
 
   return (
     <div className="card">
       <h2>Chart Generator</h2>
-      <p style={{ color: '#888', marginBottom: '20px' }}>
-        Demonstrates using <code>matplotlib</code> to create data visualizations
+      <p style={{ color: '#64748b', marginBottom: '20px' }}>
+        Uses Python's <code>matplotlib</code> library to create charts
       </p>
 
-      <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ color: '#00ff88', marginBottom: '15px' }}>GitHub Stars Chart</h3>
-        <div className="form-row">
-          <div className="form-group">
-            <label>GitHub Username</label>
-            <input
-              type="text"
-              value={username}
-              onChange={e => setUsername(e.target.value)}
-              placeholder="Enter username"
-            />
-          </div>
+      {/* GitHub Stars Chart Section */}
+      <div style={{ marginBottom: '24px' }}>
+        <h3 style={{ color: '#047857', marginBottom: '12px' }}>GitHub Stars Chart</h3>
+        <div className="form-group">
+          <label>GitHub Username</label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="Enter GitHub username"
+          />
         </div>
-        <button
-          className="btn-primary"
-          onClick={fetchGithubChart}
-          disabled={loading}
-        >
-          {loading && chartType === 'github' ? 'Generating...' : 'Generate GitHub Stars Chart'}
-        </button>
+        <Button onClick={getGithubChart} disabled={loading}>
+          {loading ? 'Creating...' : 'Create GitHub Chart'}
+        </Button>
       </div>
 
-      <div style={{ marginBottom: '30px' }}>
-        <h3 style={{ color: '#00ff88', marginBottom: '15px' }}>Population Comparison</h3>
-        <p style={{ color: '#888', marginBottom: '15px' }}>
-          Compare populations of African countries (Kenya, Nigeria, Egypt, South Africa, Ethiopia)
+      {/* Population Chart Section */}
+      <div style={{ marginBottom: '24px' }}>
+        <h3 style={{ color: '#047857', marginBottom: '12px' }}>Population Chart</h3>
+        <p style={{ color: '#64748b', marginBottom: '12px', fontSize: '0.875rem' }}>
+          Compares populations of Kenya, Nigeria, Egypt, South Africa, Ethiopia
         </p>
-        <button
-          className="btn-primary"
-          onClick={fetchPopulationChart}
-          disabled={loading}
-        >
-          {loading && chartType === 'population' ? 'Generating...' : 'Generate Population Chart'}
-        </button>
+        <Button onClick={getPopulationChart} disabled={loading}>
+          {loading ? 'Creating...' : 'Create Population Chart'}
+        </Button>
       </div>
 
-      {error && <div className="error">{error}</div>}
+      <ErrorMessage message={error} />
 
+      {/* Display the chart image */}
       {chartImage && (
         <div className="chart-container">
           <img
             src={`data:image/png;base64,${chartImage}`}
-            alt={chartType === 'github' ? 'GitHub Stars Chart' : 'Population Chart'}
+            alt="Generated Chart"
           />
         </div>
       )}

@@ -1,179 +1,217 @@
+// Calculator.jsx - Main calculator page
+// This shows how to use Python functions from React
+
 import { useState } from 'react';
-import { calculate, calculateAverage, compareNumbers } from '../api';
+
+// Import smaller components
+import MathForm from './calculator/MathForm';
+import ResultsDisplay from './calculator/ResultsDisplay';
+import Button from './common/Button';
+import ErrorMessage from './common/ErrorMessage';
 
 function Calculator() {
-  const [a, setA] = useState('10');
-  const [b, setB] = useState('5');
+  // ===== STATE VARIABLES =====
+  // These store the data for our calculator
+
+  // Numbers the user enters
+  const [numberA, setNumberA] = useState('10');
+  const [numberB, setNumberB] = useState('5');
+
+  // Power exponent (default is 2, meaning squared)
   const [powerExp, setPowerExp] = useState('2');
-  const [includeAdvanced, setIncludeAdvanced] = useState(false);
-  const [result, setResult] = useState(null);
+
+  // Checkbox for advanced operations
+  const [showAdvanced, setShowAdvanced] = useState(false);
+
+  // Results from the API
+  const [results, setResults] = useState(null);
+
+  // Loading and error states
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Average calculator
-  const [numbers, setNumbers] = useState('10, 20, 30, 40, 50');
-  const [avgResult, setAvgResult] = useState(null);
+  // Average calculator state
+  const [numberList, setNumberList] = useState('10, 20, 30, 40, 50');
+  const [average, setAverage] = useState(null);
 
-  // Compare
+  // Compare result
   const [compareResult, setCompareResult] = useState(null);
 
-  const handleCalculate = async () => {
+
+  // ===== API FUNCTIONS =====
+  // These call our Python backend
+
+  // Calculate math operations
+  async function handleCalculate() {
     setLoading(true);
     setError(null);
-    try {
-      const data = await calculate(
-        parseFloat(a),
-        parseFloat(b),
-        parseInt(powerExp),
-        includeAdvanced
-      );
-      setResult(data.result);
-    } catch (err) {
-      setError(err.message);
-    }
-    setLoading(false);
-  };
 
-  const handleAverage = async () => {
+    try {
+      // Send request to our Python API
+      const response = await fetch('http://localhost:8000/api/calculate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          a: parseFloat(numberA),
+          b: parseFloat(numberB),
+          power_exp: parseInt(powerExp),
+          include_advanced: showAdvanced
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setResults(data.result);
+      } else {
+        setError(data.detail || 'Something went wrong');
+      }
+    } catch (err) {
+      setError('Could not connect to server');
+    }
+
+    setLoading(false);
+  }
+
+  // Calculate average
+  async function handleAverage() {
     setLoading(true);
     setError(null);
-    try {
-      const nums = numbers.split(',').map(n => parseFloat(n.trim())).filter(n => !isNaN(n));
-      const data = await calculateAverage(nums);
-      setAvgResult(data.result);
-    } catch (err) {
-      setError(err.message);
-    }
-    setLoading(false);
-  };
 
-  const handleCompare = async () => {
+    try {
+      // Convert string "10, 20, 30" to array [10, 20, 30]
+      const numbers = numberList.split(',').map(n => parseFloat(n.trim()));
+
+      const response = await fetch('http://localhost:8000/api/average', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ numbers: numbers })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setAverage(data.result);
+      } else {
+        setError(data.detail || 'Something went wrong');
+      }
+    } catch (err) {
+      setError('Could not connect to server');
+    }
+
+    setLoading(false);
+  }
+
+  // Compare two numbers
+  async function handleCompare() {
     setLoading(true);
     setError(null);
-    try {
-      const data = await compareNumbers(parseFloat(a), parseFloat(b));
-      setCompareResult(data.result);
-    } catch (err) {
-      setError(err.message);
-    }
-    setLoading(false);
-  };
 
+    try {
+      const response = await fetch('http://localhost:8000/api/compare', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          a: parseFloat(numberA),
+          b: parseFloat(numberB)
+        })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        setCompareResult(data.result);
+      } else {
+        setError(data.detail || 'Something went wrong');
+      }
+    } catch (err) {
+      setError('Could not connect to server');
+    }
+
+    setLoading(false);
+  }
+
+
+  // ===== RENDER THE PAGE =====
   return (
     <div>
+      {/* Math Operations Card */}
       <div className="card">
         <h2>Math Operations</h2>
-        <div className="form-row">
-          <div className="form-group">
-            <label>Number A</label>
-            <input
-              type="number"
-              value={a}
-              onChange={e => setA(e.target.value)}
-            />
-          </div>
-          <div className="form-group">
-            <label>Number B</label>
-            <input
-              type="number"
-              value={b}
-              onChange={e => setB(e.target.value)}
-            />
-          </div>
-          <div className="form-group">
-            <label>Power Exponent</label>
-            <select value={powerExp} onChange={e => setPowerExp(e.target.value)}>
-              <option value="2">2 (Square)</option>
-              <option value="3">3 (Cube)</option>
-              <option value="4">4</option>
-              <option value="5">5</option>
-            </select>
-          </div>
+
+        {/* Number inputs */}
+        <MathForm
+          numberA={numberA}
+          numberB={numberB}
+          setNumberA={setNumberA}
+          setNumberB={setNumberB}
+        />
+
+        {/* Power dropdown */}
+        <div className="form-group">
+          <label>Power Exponent</label>
+          <select value={powerExp} onChange={(e) => setPowerExp(e.target.value)}>
+            <option value="2">2 (Square)</option>
+            <option value="3">3 (Cube)</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
         </div>
 
+        {/* Advanced checkbox */}
         <div className="form-group checkbox-group">
           <input
             type="checkbox"
             id="advanced"
-            checked={includeAdvanced}
-            onChange={e => setIncludeAdvanced(e.target.checked)}
+            checked={showAdvanced}
+            onChange={(e) => setShowAdvanced(e.target.checked)}
           />
-          <label htmlFor="advanced">Include Advanced Operations (modulo, floor division)</label>
+          <label htmlFor="advanced">Include advanced operations</label>
         </div>
 
-        <button className="btn-primary" onClick={handleCalculate} disabled={loading}>
+        {/* Calculate button */}
+        <Button onClick={handleCalculate} disabled={loading}>
           {loading ? 'Calculating...' : 'Calculate'}
-        </button>
+        </Button>
 
-        {error && <div className="error">{error}</div>}
+        {/* Show error if any */}
+        <ErrorMessage message={error} />
 
-        {result && (
-          <div className="results">
-            <h3>Results</h3>
-            <div className="result-grid">
-              <div className="result-item">
-                <div className="label">Sum</div>
-                <div className="value">{result.sum}</div>
-              </div>
-              <div className="result-item">
-                <div className="label">Difference</div>
-                <div className="value">{result.difference}</div>
-              </div>
-              <div className="result-item">
-                <div className="label">Product</div>
-                <div className="value">{result.product}</div>
-              </div>
-              <div className="result-item">
-                <div className="label">Division</div>
-                <div className="value">{result.division}</div>
-              </div>
-              <div className="result-item">
-                <div className="label">Power ({a}^{powerExp})</div>
-                <div className="value">{result.power}</div>
-              </div>
-              {includeAdvanced && (
-                <>
-                  <div className="result-item">
-                    <div className="label">Modulo</div>
-                    <div className="value">{result.modulo}</div>
-                  </div>
-                  <div className="result-item">
-                    <div className="label">Floor Div</div>
-                    <div className="value">{result.floor_div}</div>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-        )}
+        {/* Show results */}
+        <ResultsDisplay results={results} showAdvanced={showAdvanced} />
       </div>
 
+      {/* Average Calculator Card */}
       <div className="card">
         <h2>Average Calculator</h2>
         <div className="form-group">
           <label>Numbers (comma separated)</label>
           <input
             type="text"
-            value={numbers}
-            onChange={e => setNumbers(e.target.value)}
+            value={numberList}
+            onChange={(e) => setNumberList(e.target.value)}
             placeholder="10, 20, 30, 40, 50"
           />
         </div>
-        <button className="btn-primary" onClick={handleAverage} disabled={loading}>
+        <Button onClick={handleAverage} disabled={loading}>
           Calculate Average
-        </button>
-        {avgResult !== null && (
+        </Button>
+        {average !== null && (
           <div className="results">
-            <h3>Average: <span style={{ color: '#00d9ff' }}>{avgResult}</span></h3>
+            <h3>Average: {average}</h3>
           </div>
         )}
       </div>
 
+      {/* Compare Numbers Card */}
       <div className="card">
         <h2>Compare Numbers</h2>
-        <button className="btn-primary" onClick={handleCompare} disabled={loading}>
+        <p style={{ color: '#64748b', marginBottom: '12px' }}>
+          Compares Number A and Number B from above
+        </p>
+        <Button onClick={handleCompare} disabled={loading}>
           Compare A and B
-        </button>
+        </Button>
         {compareResult && (
           <div className="results">
             <h3>{compareResult}</h3>
