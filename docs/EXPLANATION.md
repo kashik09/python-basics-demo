@@ -1,5 +1,7 @@
 # Python Tasks - Complete Explanation Guide
 
+> **Note:** This document was generated with AI assistance (Claude) and reviewed for accuracy.
+
 This document explains every concept, file, and feature in this project. It's written for beginners learning Python and full-stack development.
 
 ---
